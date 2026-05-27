@@ -1,0 +1,185 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-foreground: var(--brand-blue-foreground);
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+
+  --background: oklch(0.985 0.008 200);
+  --foreground: oklch(0.18 0.04 230);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.04 230);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.04 230);
+
+  /* Deep Green #006633 — primary brand */
+  --primary: oklch(0.45 0.13 152);
+  --primary-foreground: oklch(0.99 0.005 200);
+  --primary-glow: oklch(0.55 0.14 152);
+
+  /* Orange #FF6600 — accent */
+  --brand-accent: oklch(0.72 0.2 48);
+  --brand-accent-foreground: oklch(0.99 0.005 60);
+  --brand-blue: oklch(0.72 0.2 48);
+  --brand-blue-foreground: oklch(0.99 0.005 60);
+
+  --secondary: oklch(0.96 0.012 150);
+  --secondary-foreground: oklch(0.22 0.06 150);
+
+  --muted: oklch(0.965 0.008 150);
+  --muted-foreground: oklch(0.48 0.02 200);
+
+  --accent: oklch(0.95 0.05 60);
+  --accent-foreground: oklch(0.35 0.12 50);
+
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.99 0.005 200);
+
+  --success: oklch(0.55 0.14 152);
+  --success-foreground: oklch(0.99 0 0);
+
+  --warning: oklch(0.78 0.15 75);
+  --warning-foreground: oklch(0.2 0.04 60);
+
+  --border: oklch(0.92 0.01 150);
+  --input: oklch(0.92 0.01 150);
+  --ring: oklch(0.45 0.13 152);
+
+  --gradient-brand: linear-gradient(135deg, oklch(0.42 0.12 152), oklch(0.52 0.14 150));
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-accent: linear-gradient(135deg, oklch(0.72 0.2 48), oklch(0.78 0.18 55));
+  --shadow-brand: 0 12px 32px -12px color-mix(in oklab, var(--primary) 50%, transparent);
+  --shadow-soft: 0 4px 16px -8px color-mix(in oklab, var(--brand-accent) 25%, transparent);
+}
+
+.dark {
+  --background: oklch(0.16 0.02 240);
+  --foreground: oklch(0.98 0.005 230);
+  --card: oklch(0.22 0.025 240);
+  --card-foreground: oklch(0.98 0.005 230);
+  --popover: oklch(0.22 0.025 240);
+  --popover-foreground: oklch(0.98 0.005 230);
+  --primary: oklch(0.68 0.12 195);
+  --primary-foreground: oklch(0.16 0.02 240);
+  --secondary: oklch(0.28 0.03 240);
+  --secondary-foreground: oklch(0.98 0.005 230);
+  --muted: oklch(0.26 0.025 240);
+  --muted-foreground: oklch(0.7 0.02 230);
+  --accent: oklch(0.32 0.05 200);
+  --accent-foreground: oklch(0.98 0.005 230);
+  --destructive: oklch(0.65 0.2 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.7 0.15 155);
+  --success-foreground: oklch(0.16 0.02 240);
+  --warning: oklch(0.8 0.15 75);
+  --warning-foreground: oklch(0.16 0.02 240);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.68 0.12 195);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes count-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes shimmer {
+  0% { transform: translateX(-120%) skewX(-12deg); }
+  100% { transform: translateX(220%) skewX(-12deg); }
+}
+@keyframes success-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes confetti-fall {
+  0% { transform: translate(0, -10px) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(var(--cx, 0), 120px) rotate(540deg); opacity: 0; }
+}
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.animate-fade-up { animation: fade-up .4s ease-out both; }
+.animate-pulse-ring { animation: pulse-ring 1.8s ease-out infinite; }
+.animate-scale-in { animation: scale-in .35s cubic-bezier(.2,.8,.2,1) both; }
+.animate-count-pop { animation: count-pop .55s cubic-bezier(.2,.8,.2,1) both; }
+.animate-success-pop { animation: success-pop .55s cubic-bezier(.2,.8,.2,1) both; }
+.animate-confetti { animation: confetti-fall 1.4s ease-out forwards; }
+.animate-float-soft { animation: float-soft 3.2s ease-in-out infinite; }
+.shimmer-overlay::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; height: 100%; width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+  animation: shimmer 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.bg-gradient-brand { background-image: var(--gradient-brand); }
+
+.bg-gradient-accent { background-image: var(--gradient-accent); }
+.shadow-brand { box-shadow: var(--shadow-brand); }
+.shadow-soft { box-shadow: var(--shadow-soft); }
